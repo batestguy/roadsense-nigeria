@@ -101,8 +101,7 @@ PHOTOS: list[dict[str, Any]] = [
         "height": 562,
         "alt": "A cracked, waterlogged street in Lagos: a bus and several vans nose through "
         "standing water while people walk along the edge of the flood.",
-        "caption": "A flooded, rutted road in Lagos, 2020: buses and vans picking their way "
-        "through, pedestrians on foot.",
+        "caption": "Buses and vans cross a flooded road in Lagos, 2020.",
         "author": "Tunde Olowookere",
     },
     {
@@ -111,7 +110,7 @@ PHOTOS: list[dict[str, Any]] = [
         "height": 750,
         "alt": "An empty multi-lane dual carriageway with fresh surfacing, painted markings, "
         "street lights and a grass verge, under a wide sky.",
-        "caption": "The same country: a dual carriageway outside Abuja, empty, lit and drained.",
+        "caption": "A dual carriageway outside Abuja.",
         "author": "Taini Ozeto",
     },
     {
@@ -120,7 +119,7 @@ PHOTOS: list[dict[str, Any]] = [
         "height": 666,
         "alt": "Workers in high-visibility vests laying a new concrete slab by hand beside a "
         "narrow residential street, with buildings and a parked car behind.",
-        "caption": "Concrete being laid in Bogije, Lagos: what the money buys when it arrives.",
+        "caption": "Workers lay concrete in Bogije, Lagos.",
         "author": "Ayodele Adeniji",
     },
     {
@@ -129,8 +128,7 @@ PHOTOS: list[dict[str, Any]] = [
         "height": 652,
         "alt": "An unpaved earth road running through a busy market street: shop fronts and "
         "umbrellas on both sides, a lorry ahead, people walking across the surface.",
-        "caption": "An earth road through a market in Akara: no surface, no drainage, and a "
-        "town's traffic on it.",
+        "caption": "An unpaved road through a market in Akara.",
         "author": "Okechukwu Iroegbu",
     },
 ]
@@ -489,6 +487,9 @@ def build_facts() -> tuple[dict[str, Any], list[str], list[str]]:
         },
         "headline": {
             "auc": instrument_rows[0]["auc"],
+            "confidence_percent": 95,  # validate_signal_v2.py uses ALPHA = 0.05
+            "pair_percent": round(float(instrument_rows[0]["auc"]) * 100),
+            "chance_percent": round(CHANCE_AUC * 100),
             "lo": instrument_rows[0]["lo"],
             "hi": instrument_rows[0]["hi"],
             "bar": f"{bar:.2f}",
@@ -608,7 +609,7 @@ def svg_seasonal(f: dict[str, Any]) -> str:
 
     parts = [
         f'<text x="{left}" y="14" font-size="12" fill="{MUTED}">'
-        "Mean road-minus-verge NDVI contrast, national, by month</text>",
+        "Mean verge-minus-road NDVI contrast, national, by month</text>",
         f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="{MUTED}" stroke-width="1"/>',
     ]
     for tick in f["ticks"]:
@@ -805,8 +806,8 @@ def svg_forest(f: dict[str, Any]) -> str:
         f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="c3t c3d" class="chart">'
         '<title id="c3t">Three instruments against the chance line and the bar</title>'
         '<desc id="c3d">Forest plot with a point and a ninety-five per cent interval for each '
-        "instrument. All three points and all three intervals lie to the left of both the "
-        "chance line and the bar.</desc>"
+        "instrument. All three estimates fall below chance. Only the interval for the "
+        "secondary trend includes chance.</desc>"
         + "".join(parts)
         + "</svg>"
     )
@@ -1228,8 +1229,18 @@ body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:n
 main { max-width:74ch; margin:1.6rem auto 2.5rem; padding:1.9rem 1.9rem 3.2rem;
   background:rgba(255,255,255,.93); border-radius:4px;
   box-shadow:0 1px 0 rgba(17,22,26,.05), 0 24px 60px -28px rgba(17,22,26,.55); }
-h1 { font-size:1.6rem; line-height:1.25; margin:.2rem 0 .6rem; letter-spacing:-.01em; }
-h2 { font-size:1.15rem; margin:2.2rem 0 .5rem; border-bottom:1px solid #c4ccd2;
+nav { display:flex; gap:.5rem 1.2rem; flex-wrap:wrap; font-weight:600; font-size:.93rem; }
+nav a { color:#105346; text-underline-offset:.22em; padding:.35rem 0; }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem .6rem;
+  background:#103b35; color:white; padding:1rem; border-radius:.4rem; }
+.metrics div { display:flex; flex-direction:column-reverse; justify-content:end; }
+.metrics dd { margin:0; font-size:1.45rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.metrics dt { font-size:.84rem; }
+.arch { display:block; width:100%; height:auto; max-width:34rem; margin:auto; }
+h1, h2 { text-wrap:balance; scroll-margin-top:1rem; }
+@media(max-width:38rem) { .metrics { grid-template-columns:1fr 1fr; } }
+h1 { font-size:clamp(1.9rem,4vw,2.6rem); line-height:1.25; margin:.2rem 0 .6rem; letter-spacing:-.01em; }
+h2 { font-size:1.45rem; margin:2.2rem 0 .5rem; border-bottom:1px solid #c4ccd2;
   padding-bottom:.3rem; }
 h3 { font-size:1rem; margin:1.4rem 0 .3rem; }
 p, li { max-width:70ch; }
@@ -1289,7 +1300,7 @@ footer { margin-top:2.6rem; border-top:1px solid #c4ccd2; padding-top:1rem;
   font-size:.82rem; color:#3d464d; }
 footer code { font-size:.8rem; word-break:break-all; }
 @media (max-width:26rem) {
-  h1 { font-size:1.35rem; }
+  h1 { font-size:1.8rem; }
   main { margin:.5rem; padding:1.25rem 1rem 2.5rem; background:rgba(255,255,255,.96); }
   .finding .score { font-size:2.1rem; }
   .finding dl { grid-template-columns:1fr; }
@@ -1337,8 +1348,6 @@ def render(f: dict[str, Any]) -> str:
     tests = f["tests"]
     var = f["variance"]
     checks = f["checks"]
-    photos = f["photos"]
-    ext = f["external"]
     photos = PHOTOS
 
     month_rows = [
@@ -1413,97 +1422,45 @@ def render(f: dict[str, Any]) -> str:
 
     body = f"""
 <p class="eyebrow"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="10" height="20" fill="#008751"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#008751"/></svg>RoadSense Nigeria &middot; measured <time>{esc(checks["imagery_generated"])}</time></p>
-<h1>A satellite can show you a bad road. It could not show you a road getting worse.</h1>
+<h1>Can satellites detect deterioration on Nigeria’s federal highways?</h1>
+<p class="lede">RoadSense tracked changes in vegetation along Nigeria’s highways over
+{fint(seasonal["n_months"])} months. The satellite record revealed seasonal shifts, but the
+indicator failed its first practical test against maintenance records.</p>
+<dl class="metrics">
+  <div><dt>Federal corridors</dt><dd>{fint(h1["n_corridors"])}</dd></div>
+  <div><dt>Kilometres</dt><dd>{mapf["total_km"]}</dd></div>
+  <div><dt>Months</dt><dd>{fint(seasonal["n_months"])}</dd></div>
+  <div><dt>Satellite readings</dt><dd>{checks["imagery_rows"]}</dd></div>
+</dl>
+<nav aria-label="Report sections"><a href="#map">Map</a><a href="#system">Architecture</a>
+<a href="#result">Results</a><a href="#limits">Limitations</a><a href="#resources">Data and code</a></nav>
 
 <div class="photostrip">
 {photo_figure(photos[0])}
 {photo_figure(photos[1])}
 </div>
 
-<p>Only {ext["paved_share"]["value"]} per cent of Nigeria's roads are paved, according to the World
-Bank. The rest are earth, gravel, or something a lorry leaves behind in the rain. The two photographs
-above are the ends of that range: a Lagos street where buses and vans nose through standing water, and
-a dual carriageway outside Abuja, empty, lit and drained.</p>
+<p>Which road is getting worse faster? The Lagos street may flood every rainy season.
+The highway outside Abuja may look much the same even as its edges erode.
+A photograph captures a moment. Maintenance crews need to know what has changed.</p>
 
-<p>A photograph tells you which of those two a road is on the day somebody pressed the shutter. It
-cannot tell you which way the road is going. The flooded street may flood every rainy season and be no
-worse than it was ten years ago. The clean carriageway may be quietly losing its verge, year by year,
-in a way no single picture would ever show.</p>
-
-<p>In {ext["poor_condition"]["as_of"]} the World Bank put {ext["poor_condition"]["value"]} per cent of
-federal roads in poor condition. That is one year's reading, not a trend, and it says nothing about any
-particular road. What a maintenance budget needs to know is different: of the {fint(h1["n_corridors"])}
-stretches of federal highway measured here — {mapf["total_km"]}&nbsp;km of road, each stretch long
-enough to have a name and a budget line — which ones are getting worse?</p>
-
-<h2>What the record says</h2>
-
-{photo_figure(photos[2])}
-
-<p>Nigeria's procurement record is the only national paper trail of road spending. It names a
-road, a state, a kind of work, an amount and a date: money allocated.</p>
-
-<p>It does not say whether the road got better. A contract records a promise, and a
-commissioning ceremony is a photograph of a promise, nothing more. The money may have reached
-the road, part of it, or none of it.</p>
-
-<p>The record shows where money moved; satellite imagery shows what the ground did. The test
-below asks whether the second predicts the first.</p>
-
-<h2>The result</h2>
-
-<p class="lede">Can a free satellite photograph tell a road agency which of its roads are falling
-apart? This page reports the attempt: 850 stretches of Nigerian federal highway, 22 months, and one
-test that was written down before it was run. The test failed.</p>
-
-<div class="finding">
-  <p class="score">{h1["auc"]}<span class="unit">the score. Half, {h1["chance"]}, is a coin toss</span></p>
-  <dl>
-    <dt>Plausible range</dt><dd>{h1["lo"]} to {h1["hi"]}</dd>
-    <dt>Bar to clear</dt><dd>{h1["bar"]} point estimate, with the lower end above {h1["chance"]}</dd>
-    <dt>Direction</dt><dd>below a coin toss ({h1["chance"]}): roads with recorded spending score as
-      <em>less</em> degraded than roads without</dd>
-    <dt>Sample</dt><dd>{fint(h1["n_matched"])} roads compared,
-      {fint(h1["n_labelled"])} of them with a payment on record, {fint(h1["n_unlabelled"])} without</dd>
-  </dl>
-</div>
-
-<p>The number is a ranking score, and it is worth saying plainly what it ranks. Take two roads, one
-with a payment on record and one without. A score of {h1["chance"]} means the measure picks between
-them no better than a coin. Above that, it usually picks the funded road as the one in worse shape.
-Below it, it picks the funded road as the one in <em>better</em> shape — which is what happened here.
-So the failure is not "the effect is small". It is "the measure points the wrong way", and a measure
-that points the wrong way cannot be used to send crews anywhere.</p>
-
-<h2>The five figures</h2>
-
+<h2 id="map">Where did roadside vegetation change?</h2>
+<p>Each colour shows how the difference in greenness between a road and its verge changed
+from the same month a year earlier. Comparing like months helps account for seasonal growth.</p>
 <figure>
-<h3>The map: movement, not condition</h3>
-<p class="mapnote">Across {mapf["n_corridors_label"]} corridors over
-{mapf["months_in_window"]} months, {mapf["n_fall"]} fell, {mapf["n_rise"]} rose and
-{mapf["n_steady"]} stayed within {mapf["inner"]} of zero either way. The outer band starts at
-{mapf["outer"]}, the ninetieth percentile of absolute movement.</p>
+<p class="mapnote">The gap narrowed on {mapf["n_fall"]} corridors, widened on
+{mapf["n_rise"]} and changed little on {mapf["n_steady"]}.</p>
 {svg_map(layer)}
 <ul class="legend">{"".join(legend_items)}</ul>
 <figcaption>
-  <p class="caveat"><strong>This shows movement, not condition.</strong> A corridor that has always
-  been poor and one that has always been good look the same here. It cannot rank roads against
-  each other nationally.</p>
-  <span class="what">Shows: the mean year-over-year change in the gap between the road and its verge for
-  each corridor, over the {mapf["months_in_window"]} months where a year-earlier pair exists
-  ({mapf["window_label"]}). The comparison is each corridor against itself, the same calendar
-  month one year earlier, so a road's own level is differenced out and the season is held fixed:
-  a corridor that did not move sits at zero by construction, and the grey centre band reads
-  &ldquo;no change against that reference&rdquo;, never &ldquo;a good road&rdquo;.
-  {mapf["n_no_value"]} corridors have no usable change value and are drawn in neutral grey rather
-  than given a colour; {mapf["n_partial"]} rest on fewer than {mapf["months_in_window"]} monthly
-  values and carry a dotted outline. {mapf["cells_missing_window"]} corridor-months inside the
-  window carry no value and are left out, not interpolated ({mapf["cells_missing_panel"]} across
-  the whole panel). Does not show: current condition, or that a dark violet corridor is in worse
-  shape today than a dark blue one &mdash; only that its contrast moved further in one direction
-  over the period.</span>
+  <p class="caveat"><strong>Grey means little change.</strong> A consistently poor road and
+  a well-maintained one can look identical here. The colours cannot tell crews where to repair pavement.</p>
 </figcaption>
-<details><summary>The same numbers as a table</summary>
+<details><summary>Map legend, coverage and data table</summary>
+<p>The map averages year-on-year differences over {mapf["months_in_window"]} months
+({mapf["window_label"]}). The centre band covers changes within {mapf["inner"]} of zero.
+The outer bands begin at {mapf["outer"]}. Dotted lines mark {mapf["n_partial"]} corridors
+with incomplete observations. The calculation omits {mapf["cells_missing_window"]} missing values.</p>
 {table("Corridors by change in the gap between the road and its verge, over the change window",
        ["Band", "Corridors"], map_rows)}
 <p class="tablenote">The map is one SVG drawn from {mapf["source_vertices"]} source vertices,
@@ -1513,19 +1470,56 @@ pixel, and clipped to the corridor bounding box
 </details>
 </figure>
 
+<h2 id="system">How RoadSense works</h2>
+<p>RoadSense groups road segments with the same name into corridors. This lets us
+compare satellite readings with contracts that identify a highway but rarely specify
+the exact stretch under repair.</p>
+<figure>
+<a href="img/architecture.svg"><img class="arch" src="img/architecture.svg" width="480" height="524"
+loading="lazy" alt="RoadSense architecture. GRID3 routes guide Sentinel-2 sampling. Monthly quality checks precede comparison with procurement records and open publication. Open the full diagram."></a>
+<figcaption><a href="img/architecture.svg">Open the full architecture diagram</a></figcaption>
+</figure>
+<p>For each month, the pipeline measures greenness in two strips of land using
+{panel["resolution_m"]}&nbsp;metre Sentinel-2 imagery from Digital Earth Africa.
+It subtracts the reading along the road from the reading beside it. A narrowing gap
+could reflect changes in vegetation, even if the pavement stays intact.</p>
+<details><summary>Processing and data quality checks</summary>
+<p>The vegetation measure is the normalised difference vegetation index (NDVI).
+Of {panel["corridor_months"]} possible monthly observations, {panel["missing_cells"]} lacked
+usable values. The pipeline leaves those entries blank. Weather records provide context.</p>
+{table("Checks before validation", ["Check", "Result"], measure_rows)}
+</details>
+
+<h2 id="result">Did the indicator identify roads with maintenance allocations?</h2>
+<p>We expected the gap to narrow faster on roads with recorded maintenance allocations.
+We compared {fint(h1["n_labelled"])} corridors linked to those records with
+{fint(h1["n_unlabelled"])} similar corridors without a matching record.</p>
+<div class="finding">
+  <p class="score">{h1["pair_percent"]}%<span class="unit">of comparisons ranked the corridor
+  with a recorded allocation as more degraded. Chance would give {h1["chance_percent"]}%.</span></p>
+  <p><strong>The indicator ranked roads in the opposite direction to our prediction.</strong>
+  We therefore stopped before building a model to allocate maintenance funds.</p>
+</div>
+<details><summary>Ranking score, uncertainty and decision rule</summary>
+<p>We matched {fint(h1["n_matched"])} corridors by road class and length band.
+The area under the receiver operating characteristic curve (AUC) measures how often the
+indicator ranks a corridor with an allocation above one without a matching record.
+The percentage above describes pairs of corridors. It does not measure classification accuracy.</p>
+<p>The primary AUC was {h1["auc"]}, with a {h1["confidence_percent"]}% bootstrap interval of {h1["lo"]} to {h1["hi"]}.
+The rule set before testing required at least {h1["bar"]} with the lower bound above
+{h1["chance"]}. The result missed both requirements.</p>
+</details>
+
+<h2>What the satellite readings reveal</h2>
 <figure>
 {svg_seasonal(seasonal)}
 <figcaption>
-  <strong>The seasonal trap.</strong>
-  <span class="what">Shows: the raw gap falls {seasonal["fall_pct"]} per cent on corridor
-  means over the full {fint(seasonal["n_months"])} months, from
-  {esc(seasonal["sep_month"])} to {esc(seasonal["dec_month"])}, with no road changing
-  (F22 measured {seasonal["f22_pct"]} per cent on tile-row means over the first four months).
-  The two measures answer the same question on different rows and are not interchangeable.
-  Does not show: that any corridor deteriorated, or that the road itself changed.</span>
+  <strong>Seasonal changes can be large.</strong> The average gap fell {seasonal["fall_pct"]}%
+  between {esc(seasonal["sep_month"])} and {esc(seasonal["dec_month"])}.
+  A drop over a few months alone cannot establish that the pavement deteriorated.
 </figcaption>
 <details><summary>The same numbers as a table</summary>
-{table("National mean of road-minus-verge NDVI contrast, by month",
+{table("National mean of verge-minus-road NDVI contrast, by month",
        ["Month", "Mean contrast"], month_rows)}
 </details>
 </figure>
@@ -1533,15 +1527,9 @@ pixel, and clipped to the corridor bounding box
 <figure>
 {svg_degenerate(degenerate)}
 <figcaption>
-  <strong>The broken instrument.</strong>
-  <span class="what">Shows: {fint(degenerate["modal_count"])} of
-  {fint(degenerate["total"])} corridors ({degenerate["modal_share"]}) share one and the same
-  value, {degenerate["modal_value"]}, and the spread inside that group is floating-point noise
-  ({degenerate["within_sd"]}). This is the score the first test used; it could not have
-  detected anything, because a score that takes one value on most of the sample has no ranking
-  to give. A gate now refuses to run an area under the curve before checking that the score
-  can vary at all. Does not show: that the three instruments in the next chart are broken; they
-  are continuous, and that gate passed for all three.</span>
+  <strong>The first score could barely distinguish roads.</strong>
+  {fint(degenerate["modal_count"])} of {fint(degenerate["total"])} corridors shared essentially
+  the same score. The pipeline now checks that scores vary before it evaluates rankings.
 </figcaption>
 <details><summary>The same numbers as a table</summary>
 {table("Corridors by value of the first test's score, the most common values first",
@@ -1556,12 +1544,9 @@ histogram drawn with {degenerate["n_bins"]} equal bins between {degenerate["x_mi
 <figure>
 {svg_forest(tests)}
 <figcaption>
-  <strong>The two tests, and the reference.</strong>
-  <span class="what">Shows: every interval lies entirely below the chance line and below the
-  bar of {tests["bar"]}, and the second test's interval reaches above chance only by a
-  fraction of a point. Does not show: an effect size of zero, or that the imagery carries no
-  signal &mdash; with {fint(h1["n_labelled"])} positive corridors the intervals are wide and
-  observational.</span>
+  <strong>All three estimates fell below chance.</strong> Only the interval for the
+  secondary trend included the chance level of {h1["chance"]}. None reached the
+  required score of {tests["bar"]}.
 </figcaption>
 <details><summary>The same numbers as a table</summary>
 {table("Area under the curve, matched sample, with intervals",
@@ -1573,14 +1558,9 @@ histogram drawn with {degenerate["n_bins"]} equal bins between {degenerate["x_mi
 <figure>
 {svg_variance(var)}
 <figcaption>
-  <strong>Where the variation sits.</strong>
-  <span class="what">Shows: with month entered first and corridor second, {var["month"]} per
-  cent of the raw variance is between months, {var["corridor"]} per cent between corridors,
-  leaving {var["residual"]} per cent as interaction and noise &mdash; the only part a change
-  measure could use. The split is order-dependent: entering corridor first gives
-  {var["corridor_first"]} per cent corridor and {var["month_second"]} per cent month, which is
-  why the order is stated rather than implied. Does not show: that the residual is condition;
-  land cover, weather and registration differences all sit in it.</span>
+  <strong>Differences between corridors dominate.</strong> After accounting for the month,
+  differences between corridors explained {var["corridor"]}% of the variation in greenness
+  contrast. This is why the map compares each road with its own history.
 </figcaption>
 <details><summary>The same numbers as a table</summary>
 {table("Where the variation sits in the raw gap, month counted before road",
@@ -1595,70 +1575,52 @@ histogram drawn with {degenerate["n_bins"]} equal bins between {degenerate["x_mi
 </details>
 </figure>
 
-<h2>How the measurement was made</h2>
-
-<p>For each corridor and each month, the mean vegetation index of a band along the carriageway
-is subtracted from the mean of the verge beside it, at {panel["resolution_m"]}&nbsp;metre
-resolution, from Sentinel-2 via the DE Africa platform. That gives one value per corridor per
-month: {panel["corridor_months"]} corridor-months over {fint(seasonal["n_months"])} months,
-with {panel["missing_cells"]} left blank rather than filled.</p>
-
-{table("What was checked before the test ran", ["Check", "Result"], measure_rows)}
-
-<p>The test asks whether the contrast falls faster on corridors with a procurement record than
-on comparable corridors without one. Corridors are matched exactly on road class and on length
-band within class; the statistic is the probability that a labelled corridor ranks as more
-degraded than an unlabelled one, with a bootstrap interval and a permutation null. The bar was
-written down before the test ran, and was not lowered after it failed.</p>
-
-<h2>What this does not claim</h2>
-
-<div class="nonclaims">
-<p><strong>Four things this does not claim.</strong></p>
-<ol>
-  <li><strong>Movement, not condition.</strong> The score has no level: a corridor that was
-  always bad and one that never changed can produce the same value.</li>
-  <li><strong>Federal corridors only.</strong> The network is the named federal highways;
-  feeder roads, which carry much of the traffic, are not in it.</li>
-  <li><strong>Reanalysis, not gauges.</strong> The rainfall covariate is a gridded reanalysis
-  product, not a rain gauge, and it is context rather than a measured cause.</li>
-  <li><strong>Observational, not causal.</strong> {fint(h1["n_labelled"])} labelled corridors
-  is a small, non-random, spending-driven sample. A procurement record is evidence that money
-  was allocated, never that a road failed.</li>
-</ol>
-</div>
-
+<h2 id="limits">What the records cannot tell us</h2>
+{photo_figure(photos[2])}
+<p>A contract shows that money was allocated. It cannot establish the condition of the
+pavement, whether crews completed the work or how long a repair lasted. A missing match
+could also mean that a contract used a different road name.</p>
+<p>Only {fint(h1["n_labelled"])} corridors had a high-confidence match. They form a small,
+non-random group. The comparison cannot establish why the ranking reversed or whether
+maintenance caused any change in vegetation.</p>
 {photo_figure(photos[3])}
+<p>The study covers named federal highways. Its findings cannot be extended to local
+streets or feeder roads. The photographs illustrate road conditions in Nigeria and
+were outside the validation dataset.</p>
 
-<h2>Where the numbers come from</h2>
-<p>Every figure on this page is emitted by the script that built it and re-checked on each
-build against the file it came from; a number typed by hand would fail the build. The
-<a href="{esc(f["meta"]["repo_url"])}">code, data manifests and findings register are on
-GitHub</a>.</p>
-
-<h2>Credits</h2>
+<h2>What would make this useful to a road agency?</h2>
+<p>The next test needs repeat inspections of the same stretches of pavement. Engineers
+could record cracks, rutting and surface wear on each visit, then compare those changes
+with satellite readings from the same dates. Until that test succeeds, the map should
+stay out of decisions about where to send crews.</p>
+<h2 id="resources">Explore the project</h2>
+<p>Use the monthly observations to test another indicator, inspect how RoadSense
+processes the imagery or read the full analysis.</p>
+<nav aria-label="Project resources">
+<a href="https://huggingface.co/datasets/JBZABC/roadsense-nigeria">Download the dataset</a>
+<a href="{esc(f["meta"]["repo_url"])}">Browse the code</a>
+<a href="https://doi.org/10.5281/zenodo.24081356">Read the preprint</a>
+</nav>
+<details><summary>Sources and credits</summary>
 <ul class="credits">
   <li><strong>Photographs.</strong> Tunde Olowookere (a Lagos road, 2020); Taini Ozeto (dual
   carriageway outside Abuja); Ayodele Adeniji (concrete in Bogije, Lagos); Okechukwu Iroegbu (an
   earth road through a market at Akara); Ifexmeco (the dual carriageway that runs behind the page,
   sand-storm light and all). All five images are <a href="{LICENCE_URL}">{LICENCE_NAME}</a>; each
   caption above carries its own credit.</li>
-  <li><strong>Outside figures.</strong> {ext["paved_share"]["value"]} per cent of the road
-  network paved, and {ext["poor_condition"]["value"]} per cent of federal roads in poor
-  condition in {ext["poor_condition"]["as_of"]}: {esc(ext["paved_share"]["source"])},
-  {esc(ext["poor_condition"]["footnote"])} citing the Systematic Country Diagnostic (2020),
-  downloaded {esc(ext["paved_share"]["accessed"])}. <a href="{esc(ext["paved_share"]["url"])}">The
-  document</a>.</li>
   <li><strong>Licensing.</strong> Photographs CC BY-SA 4.0; the page text and the code that
   builds it MIT; the tables of derived numbers CC BY-SA 4.0.</li>
 </ul>
+</details>
 
 <footer>
+<details><summary>Build files and weather licence</summary>
 <p>Built by <code>scripts/build_report.py</code> from the files below. No network, no
 external fonts, no scripts. Input digests, first sixteen characters of SHA-256:</p>
 {table("Files this page was generated from", ["File", "Digest"], digest_rows)}
 <p>Weather licence: {esc(checks["licence"])}. Weather access date:
 {esc(checks["weather_access"])}.</p>
+</details>
 </footer>
 """
     return f"""<!DOCTYPE html>
@@ -1666,11 +1628,9 @@ external fonts, no scripts. Input digests, first sixteen characters of SHA-256:<
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoadSense Nigeria &mdash; a satellite can show a bad road, not a road getting worse</title>
+<title>RoadSense Nigeria | Can satellites detect highway deterioration?</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e4d36'/%3E%3C/svg%3E">
-<meta name="description" content="One page: what was measured on Nigeria's federal road
-corridors, why the condition signal failed its pre-specified test, and what it still
-supports.">
+<meta name="description" content="Explore Nigeria’s federal highway map, the satellite processing pipeline and the test against maintenance records that stopped a proposed budget model.">
 <style>{CSS}</style>
 </head>
 <body>

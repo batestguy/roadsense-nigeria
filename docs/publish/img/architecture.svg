@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 524" role="img" aria-labelledby="title desc">
+  <title id="title">RoadSense Nigeria system architecture</title>
+  <desc id="desc">GRID3 road lines locate the corridors sampled in Sentinel-2 images. Monthly measurements are checked for gaps and duplicates. The validation step compares year-on-year changes with procurement records. The dataset and report are published openly.</desc>
+  <style>
+    text {font: 16px system-ui, sans-serif; fill:#304b50}
+    .head {font-size:20px;font-weight:700;fill:#103b35}
+    .label {font-size:14px;letter-spacing:2px;font-weight:700;fill:white}
+  </style>
+  <rect width="480" height="524" rx="12" fill="#edf4f0"/>
+  <path fill="#103b35" d="M0 12Q0 0 12 0H468Q480 0 480 12V46H0Z"/>
+  <text class="label" x="22" y="29">ROADSENSE  /  SYSTEM ARCHITECTURE</text>
+  <path stroke="#528776" stroke-width="2" d="M56 95V470"/>
+  <path fill="#528776" d="M50 140h12l-6 7zM50 234h12l-6 7zM50 328h12l-6 7zM50 422h12l-6 7z"/>
+  <path d="M106 140H460M106 234H460M106 328H460M106 422H460" stroke="#bfd3cb"/>
+  <g fill="#fff" stroke="#bfd3cb">
+    <circle cx="56" cy="93" r="35"/><circle cx="56" cy="187" r="35"/>
+    <circle cx="56" cy="281" r="35"/><circle cx="56" cy="375" r="35"/>
+    <circle cx="56" cy="469" r="35"/>
+  </g>
+  <g stroke="#145748" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M34 78l15-5 14 6 15-5v35l-15 5-14-6-15 5z" fill="#d3eade"/>
+    <path d="M49 73v35m14-29v35" opacity=".45"/>
+    <path d="M36 105c17 0 6-20 22-14s9-9 18-9" stroke="#974a22" stroke-width="4"/>
+    <g transform="rotate(-32 56 183)">
+      <path fill="#d3eade" d="M31 176h15v14H31zM66 176h15v14H66z"/>
+      <path d="M38 176v14m36-14v14m-28-7h20"/>
+      <rect x="49" y="173" width="14" height="20" rx="2" fill="#145748"/>
+      <path d="M46 196q10 12 20 0z" fill="#e7ae69"/>
+    </g>
+    <path d="M58 208q10 1 15-9m-14 15q14 0 20-12" stroke="#974a22"/>
+    <rect x="36" y="262" width="38" height="36" rx="3" fill="#d3eade"/>
+    <path d="M36 273h38m-38 12h20m-8-12v25m12-25v9"/>
+    <circle cx="70" cy="293" r="12" fill="#145748"/><path stroke="white" d="M64 293l4 4 8-9"/>
+    <path d="M35 356v39h44M42 364l13 10 10-4 12 12" stroke="#974a22"/>
+    <path d="M42 386l13-7 10 2 12-19" stroke-width="3"/>
+    <path fill="#d3eade" d="M34 455v28q18 7 36 0v-28"/>
+    <ellipse cx="52" cy="455" rx="18" ry="6" fill="#fff"/>
+    <path d="M34 465q18 8 36 0m-36 9q18 8 36 0"/>
+    <path d="M57 489l23-23m-13 0h13v13" stroke="#974a22" stroke-width="4"/>
+  </g>
+  <text x="106" y="77" class="head">Map the highways</text>
+  <text x="106" y="101">Group GRID3 road segments by name</text>
+  <text x="106" y="122">to trace each corridor.</text>
+  <text x="106" y="171" class="head">Sample satellite images</text>
+  <text x="106" y="195">Compare vegetation along the road</text>
+  <text x="106" y="216">and its verge using Sentinel-2.</text>
+  <text x="106" y="265" class="head">Build the monthly dataset</text>
+  <text x="106" y="289">Check for gaps and duplicates.</text>
+  <text x="106" y="310">Keep weather data for context.</text>
+  <text x="106" y="359" class="head">Test the indicator</text>
+  <text x="106" y="383">Compare year-on-year changes with</text>
+  <text x="106" y="404">maintenance procurement records.</text>
+  <text x="106" y="453" class="head">Publish the evidence</text>
+  <text x="106" y="477">Hugging Face hosts the dataset.</text>
+  <text x="106" y="498">GitHub Pages hosts the report.</text>
+</svg>
