@@ -2,7 +2,7 @@
 
 A reproducible, zero-cost measurement of satellite-observed change on Nigeria's 850 named federal
 highway corridors — and the pre-registered test that failed when the measurement was checked against
-the open record of where maintenance money went.
+public maintenance allocations.
 
 ![The report page: a tarred Nigerian dual carriageway behind the writing, with the result and the two
 opening photographs](docs/images/report-top.jpg)
@@ -13,8 +13,7 @@ opening photographs](docs/images/report-top.jpg)
   <a href="https://huggingface.co/datasets/JBZABC/roadsense-nigeria">Dataset</a> ·
   <a href="docs/article.md">Article</a> ·
   <a href="docs/findings.md">Findings register</a> ·
-  <a href="https://github.com/batestguy/roadsense-nigeria/releases/download/demo-v1/roadsense-demo.mp4">Download the one-minute walkthrough</a>
-  (<a href="https://github.com/batestguy/roadsense-nigeria/releases/download/demo-v1/roadsense-demo-with-music.mp4">with music</a>)
+  <a href="https://github.com/batestguy/roadsense-nigeria/releases/download/demo-v1/roadsense-nigeria.mp4">Download the 60-second film with music</a>
 </p>
 
 ---
@@ -27,7 +26,7 @@ which roads are deteriorating — and does that agree with where the money went?
 
 **Answer.** No. The measurement was built, completed and tested against a bar that was written down
 before the test ran. It failed, and it failed in the direction that matters: corridors with a recorded
-payment scored as **less** degraded than matched corridors without one. The whole interval sits below
+allocation scored as **less** degraded than matched corridors without one. The whole interval sits below
 0.50, so this is not a weak signal. The ranking is inverted.
 
 **What that means.** Not that satellites cannot see roads — a 2026 peer-reviewed study classifies road
@@ -213,13 +212,3 @@ dist/              gitignored; dataset build output for upload
 
 Zero, recurring. No paid dependency, no metered API, no card on file. The imagery is free and open, the
 collection runs on public CI runners, the dataset and the paper live on free tiers.
-
-<!--
-VIDEO — when the walkthrough is recorded, put it here and delete this comment:
-
-## Two-minute walkthrough
-
-[![Watch the walkthrough](docs/images/video-poster.png)](https://youtu.be/XXXXXXXXX)
-
-What the page shows, why the test failed, and what the data can be used for.
--->
