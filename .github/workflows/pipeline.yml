@@ -1,14 +1,8 @@
 name: Pipeline
 
-# The derived tables are rebuilt from their sources rather than from a laptop, so the published
-# dataset always matches a commit that can be re-run. Nothing here costs money: public repos get
-# free standard runners, GRID3 and OCDS are anonymous, and Hugging Face reads are free.
+# The study is complete. A manual run rebuilds and publishes the dataset.
 on:
   workflow_dispatch:
-  schedule:
-    # First of the month, 04:00 UTC. The procurement record gains rows monthly; the road
-    # network itself changes rarely, but re-running costs nothing but a few minutes.
-    - cron: "0 4 1 * *"
 
 concurrency:
   group: pipeline

@@ -3,17 +3,15 @@
 ## What it is
 
 A measurement of change on Nigeria's 850 named federal road corridors, from 22 months of free
-satellite imagery (September 2024 – June 2026), tested against the open procurement record of where
-maintenance money went.
+satellite imagery (September 2024 – June 2026), tested against recorded maintenance allocations.
 
-**The result is negative and that is the finding.** The pre-registered test failed: AUC 0.3901 against
-a bar of 0.60, with the whole interval below 0.50 — corridors that received money score as *less*
-degraded than comparable corridors that did not, which tracks road type rather than maintenance.
+The primary ranking score was 0.3901 against a threshold of 0.60. Corridors with matched
+allocations tended to score as less degraded. Procurement data cannot establish pavement
+condition or explain why the ranking reversed. No prediction or allocation model was built.
 
-There is no model, no degradation index and no allocation tool. Do not assume one exists.
+## Study closed on 29 December 2026
 
-## Current state (2026-11-09)
-
+- [Illustrated README](README.md) and [final film](https://github.com/batestguy/roadsense-nigeria/releases/tag/demo-v1) published.
 - Measured: 69,212 readings, 850 corridors, 22 months, every month complete.
 - Weather: monthly and daily features, 18,700 corridor-months, no gaps.
 - Condition measure: 18,700 corridor-months, corridor and month effects removed.

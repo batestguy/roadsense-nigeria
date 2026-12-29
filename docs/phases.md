@@ -1,10 +1,8 @@
 # Build phases
 
-Status as of 2026-11-09, and this date is maintained: change it whenever a status below changes.
-Companion to `preflight-spec.md` (what we agreed) and `docs/findings.md` (what we verified).
-
-Rule: a phase is not done until its **exit criterion** is met and its outputs are committed. Phases may
-overlap only where stated. If a phase slips, cut scope from the end of the plan — never from the middle.
+**Closed on 29 December 2026.** The final deliverable is a reproducible measurement study.
+The validation threshold was kept unchanged. The original modelling, optimisation and serving
+plans remain here as historical context. They are outside the completed scope.
 
 | Phase | Name | Status | Depends on |
 |---|---|---|---|
@@ -12,20 +10,19 @@ overlap only where stated. If a phase slips, cut scope from the end of the plan 
 | 1 | Scaffold + Gate G0 | ✅ complete (gate failed, re-scoped) | Phase 0 |
 | 2 | Ingestion + corridors | ✅ complete | Phase 1 |
 | 3 | Imagery + weather | ✅ complete — 22 months at 10 m, 69,212 readings, 850 corridors, weather for all 18,700 corridor-months | Phase 2 |
-| 4 | Features, Feast, dbt | 🔄 features built; Feast and dbt not proceeding | Phase 3 |
+| 4 | Features, Feast, dbt | Closed with features delivered. Feast and dbt retired. | Phase 3 |
 | 5 | Modelling | ⛔ not proceeding — the pre-registered test failed (F23) | Phase 4 |
 | 6 | Optimisation | ⛔ not proceeding — depends on Phase 5 | Phase 5 |
 | 7 | Serving | ⛔ not proceeding as specified — the report page that shipped is Phase 9's | Phase 6 |
-| 8 | Documentation + demo | 🔄 partly done; remainder not proceeding | Phase 7 |
+| 8 | Documentation + demo | Complete for the revised scope | Phases 9–11 |
 | 9 | **Public audit** — report, dataset, tests | ✅ complete 2026-11-09 | 2, 3 |
 | 10 | **The map** — inside the report | ✅ complete 2026-11-09 | 9 |
 | 11 | **The write-up** — article and paper | ✅ article written; paper published as a preprint, 10.5281/zenodo.24081356 | 9 |
 
-**Re-scoped 2026-11-09.** Phase 5 (modelling) cannot proceed on the evidence. Two pre-specified
-tests were run against the completed 22-month measurement; both failed, the second with the sign
-reversed and its whole interval below 0.50 (`docs/handoff.md`, `.agent/T19-report.md`). The plan
-therefore leads with what was actually established — a complete, reproducible national measurement
-and a pre-registered negative result — rather than with a model that would not survive review.
+**Re-scoped 2026-11-09.** Phase 5 (modelling) cannot proceed on the evidence. The primary score was 0.3901 (95% interval 0.3196–0.4671).
+The secondary score was 0.4318 (0.3544–0.5137). Neither met the threshold of 0.60 with
+a lower bound above 0.50. Only the primary interval lay entirely below chance among those
+two tests. See [F23](findings.md) for the validation record.
 
 ---
 
@@ -209,22 +206,16 @@ serving layer for a model and an allocation this project does not have.
 
 ---
 
-## Phase 8 — Documentation + demo — partly done, remainder not proceeding
+## Phase 8 — Documentation and demo
 
-**Goal:** the artefacts that make the work legible.
+Completed on 29 December 2026 under the revised scope.
 
-- ✅ `docs/findings.md` (every measured fact with its date), `docs/handoff.md`, the generated
-  dataset card, and the generated report page.
-- ⛔ Quarto report, architecture diagram, demo video — not coming.
-- ⛔ Dagster demo DAG — not coming.
-- ⛔ OpenTofu managing GitHub repo settings — not coming.
+- [Public report and map](https://batestguy.github.io/roadsense-nigeria/publish/) with the [architecture diagram](publish/img/architecture.svg)
+- [One-minute film with music](https://github.com/batestguy/roadsense-nigeria/releases/tag/demo-v1) and [illustrated README](../README.md)
+- [Dataset](https://huggingface.co/datasets/JBZABC/roadsense-nigeria), [article](article.md) and [preprint](https://doi.org/10.5281/zenodo.24081356)
 
-**Why the remainder stops:** these were deliverables for a project heading towards a model and a
-demo. The work now stands on the report page, the published dataset and the article, and the
-exit criterion below is not met and not being pursued.
-
-**Exit criterion:** deliverables checklist in `preflight-spec.md` §9 fully present; cold clone runs
-end to end following the README alone.
+The original deployment checklist was retired with the model. Quarto, Dagster and OpenTofu
+were omitted. The existing report generator builds the static site.
 
 ---
 

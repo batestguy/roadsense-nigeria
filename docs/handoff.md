@@ -1,6 +1,6 @@
 # Handoff — read this first
 
-Last updated **2026-11-09**. Companion to `docs/findings.md` (what was measured),
+Study closed **2026-12-29**. Companion to `docs/findings.md` (what was measured),
 `docs/phases.md` (where the build is) and `docs/article.md` (the argument in prose).
 
 If you are picking this up cold: read this page, then `docs/findings.md`.
@@ -10,8 +10,8 @@ If you are picking this up cold: read this page, then `docs/findings.md`.
 ## What this project is now
 
 It measures change on Nigeria's 850 named federal highway corridors from free satellite imagery,
-22 months at 10 m, and tests whether that measurement separates corridors that received maintenance
-money from comparable ones that did not.
+22 months at 10 m, and tests whether that measurement separates corridors with a recorded maintenance
+allocation from comparable ones without a matching record.
 
 **It does not.** The pre-registered test failed, and the honest output is the measurement, the
 pipeline, and the negative result — not a model.
@@ -71,7 +71,7 @@ refuses to compute an AUC before checking that the score varies, and it runs **b
 Do not present that 0.5735 as a result, and do not mention the post-hoc mirror of the corrected test
 (0.6099) — it is recorded in the analysis files only so it can be recognised and refused.
 
-## What is genuinely blocked
+## Work outside the completed scope
 
 | Blocked | On what |
 |---|---|
@@ -80,7 +80,7 @@ Do not present that 0.5735 as a result, and do not mention the post-hoc mirror o
 | A journal submission | The paper is now a Zenodo preprint (10.5281/zenodo.24081356, CC BY 4.0). A journal would still cost money: the only in-scope Nigerian Scopus title charges ₦80,000 and is currently closed to submissions. |
 | A commercial deployment | The weather reanalysis is **non-commercial only**. The code is MIT; derived tables are CC BY-SA. |
 
-Nothing else is blocked. No credentials are needed to read the data or run the page.
+No credentials are needed to read the data or run the page.
 
 ## Decisions already made — do not re-open without new evidence
 
@@ -110,17 +110,21 @@ Nothing else is blocked. No credentials are needed to read the data or run the p
 ## How to run it
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,geo]"
 python -m pytest tests -q                 # 91 tests, no network, no credentials
 python -m ruff check src tests scripts
 
+# Rebuild from source only. These steps require network access and the imagery artifacts.
+python scripts/run_gate0.py
+python scripts/build_corridors.py
+python scripts/build_geometry.py
 python scripts/collect_imagery.py         # merge downloaded per-window artifacts, with coverage gates
 python scripts/build_weather.py           # Open-Meteo archive, no key
 python scripts/build_weather_daily.py     # rolling 30-day, 7-day max, dry spells
-python scripts/build_condition.py         # corpus + month effects removed
+python scripts/build_condition.py         # corridor + month effects removed
 python scripts/validate_signal_v2.py      # the pre-registered test
 python scripts/build_report.py            # regenerates docs/publish/index.html from the data
-python scripts/publish_hf.py              # stages and uploads the dataset
+python scripts/publish_hf.py              # stage locally only, no upload
 ```
 
 The imagery is collected by workflow, one two-month window at a time:
@@ -142,19 +146,17 @@ Each run streams its window and stores nothing. The windows' artifacts expire 90
 
 Data does not live in git. `data/` is gitignored; the published copy is on Hugging Face.
 
-## What a new session should do first
+## Closeout record
 
-The user is preparing a polish pass and will bring suggestions. The items already identified:
+The final [README](../README.md) links to the report, architecture diagram, public tables,
+article, preprint and [one-minute film](https://github.com/batestguy/roadsense-nigeria/releases/tag/demo-v1).
+The report uses purple for narrowing contrast and blue for widening contrast. Neither colour
+indicates whether pavement improved.
 
-1. **The map's colour palette.** "Rising contrast" is drawn green, which reads as *better* when rising
-   contrast is not a good thing. One palette decision in `scripts/build_report.py`, then re-render and
-   re-measure.
-2. **README length.** 115 lines; a third of it belongs in `docs/`.
-3. **The article's voice.** It is written in the assistant's register, not the owner's. This is the
-   one that needs a human, and it matters most for the audience the page is for.
-4. **The paper.** Published as a preprint: DOI 10.5281/zenodo.24081356, CC BY 4.0, nine pages, source
-   in `docs/paper.md`. The literature review behind it is in `.agent/T26-report.md` and the review in
-   `.agent/T27-review.md`.
+The 29 December 2026 check reproduced the committed HTML and facts file with no unexplained
+numbers. All 91 tests passed and Ruff reported no errors. The check used existing local inputs.
+No new national imagery collection or dataset upload was needed.
 
-Before changing anything, run `python scripts/build_report.py` and confirm it reproduces the
-committed page byte-for-byte. If it does not, something has drifted and that matters more than polish.
+The monthly dataset publication schedule was retired to keep the study outputs stable.
+The manual pipeline still publishes to Hugging Face when triggered. Use local checks for
+verification. A new validation study would need independent, repeated pavement observations.
